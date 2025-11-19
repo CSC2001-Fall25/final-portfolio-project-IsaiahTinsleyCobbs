@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Projects | Isaiah Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: #f4f4f9;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    header {
+        background: #1e90ff;
+        color: white;
+        padding: 20px 40px;
+    }
+
+    header h2 {
+        margin: 0;
+        display: inline-block;
+    }
+
+    nav ul {
+        list-style: none;
+        float: right;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    nav ul li a:hover {
+        text-decoration: underline;
+    }
+
+    .projects {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .project-card {
+        background: white;
+        padding: 25px;
+        margin: 25px 0;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+
+    .project-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .project-card h3 {
+        margin-top: 0;
+        color: #1e90ff;
+    }
+
+    .project-card input {
+        width: calc(50% - 10px);
+        padding: 10px;
+        margin: 6px 5px 12px 0;
+        border-radius: 6px;
+        border: 1px solid #bbb;
+    }
+
+    .project-card button {
+        padding: 10px 20px;
+        background: #1e90ff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+
+    .project-card button:hover {
+        background: #0f70d4;
+    }
+
+    .result {
+        margin-top: 12px;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+
+    @media (max-width: 600px) {
+        nav ul {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .project-card input {
+            width: 100%;
+            margin: 6px 0 12px 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h2>Isaiah Portfolio</h2>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="projects">
+    <h2>Interactive Projects</h2>
+
+    <!-- Random Number Generator -->
+    <div class="project-card">
+        <h3>Random Number Generator</h3>
+        <p>Generate a random number between any two values.</p>
+        <input type="number" id="minValue" placeholder="Min" value="1">
+        <input type="number" id="maxValue" placeholder="Max" value="100">
+        <button type="button" onclick="generateRandomNumber()">Generate</button>
+        <p id="randomResult" class="result"></p>
+    </div>
+
+    <!-- Weather Lookup Widget -->
+    <div class="project-card">
+        <h3>Weather Checker</h3>
+        <p>Type a city and get the current temperature (°F) and wind speed.</p>
+        <input type="text" id="cityInput" placeholder="Enter a city">
+        <button type="button" onclick="getWeather()">Check Weather</button>
+        <p id="weatherResult" class="result"></p>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
